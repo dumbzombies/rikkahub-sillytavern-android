@@ -3,7 +3,8 @@ package me.rerere.rikkahub.browser.cdp
 import android.content.Context
 import android.graphics.Bitmap
 import android.util.Log
-import androidx.core.graphics.toBitmap
+import android.util.Base64
+import java.io.IOException
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -74,7 +75,7 @@ class CdpTools(context: Context) {
         obj[key]?.jsonPrimitive?.booleanOrNull ?: default
 
     private fun bytesFromBase64(b64: String): ByteArray {
-        return okio.Base64.decode(b64)
+        return Base64.decode(b64, Base64.DEFAULT)
     }
 
     // ── tool builders ──
@@ -218,13 +219,13 @@ class CdpTools(context: Context) {
                         nodeId
                     } else if (selector != null) {
                         val doc = client.send("DOM.getDocument")
-                        val rootId = doc["result"]!!.jsonObject["root"]!!.jsonObject["nodeId"]!!.jsonPrimitive.int
+                        val rootId = doc["result"]!!.jsonObject["root"]!!.jsonObject["nodeId"]!!.jsonPrimitive.intOrNull ?: 0
                         val res = client.send("DOM.querySelector", buildJsonObject {
                             put("nodeId", rootId)
                             put("selector", selector)
                         })
                         val node = res["result"]!!.jsonObject["nodeId"]
-                        node.jsonPrimitive.int
+                        node?.jsonPrimitive?.intOrNull ?: 0
                     } else {
                         throw BrowserFailure(BrowserError.BAD_ARGUMENT, "缺少 selector 或 node_id")
                     }
@@ -233,7 +234,7 @@ class CdpTools(context: Context) {
                     val box = client.send("DOM.getBoxModel", buildJsonObject {
                         put("nodeId", targetNodeId)
                     })
-                    val model = box["result"]["model"] as? JsonObject
+                    val model = box["result"]?.jsonObject?.get("model") as? JsonObject
                     val quad = model?.get("quad")?.jsonPrimitive?.contentOrNull
                     val coords = quad?.split(",")?.map { it.toDoubleOrNull() }?.filterNotNull()
                     val x = if (coords != null && coords.size >= 8) {
@@ -358,17 +359,12 @@ class CdpTools(context: Context) {
                     val data = result["result"]?.jsonObject?.get("data")?.jsonPrimitive?.contentOrNull
                         ?: throw BrowserFailure(BrowserError.UNSUPPORTED, "截图失败：未返回图像数据")
 
-                    val resp = buildJsonObject {
+                    buildJsonObject {
                         put("ok", true)
                         put("format", format)
                         put("quality", quality)
-                    }
-
-                    if (include) {
-                        resp.put("base64", data)
-                    }
-
-                    resp.toString()
+                        if (include) put("base64", data)
+                    }.toString()
                 }.getOrElse { throw it }
             },
         )
