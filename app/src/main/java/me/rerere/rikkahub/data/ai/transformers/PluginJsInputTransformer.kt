@@ -41,7 +41,7 @@ class PluginJsInputTransformer(
 
         return try {
             val params = buildJsonObject {
-                put("messages", JsonInstant.encodeToString(messages)))
+                put("messages", JsonInstant.encodeToString(messages))
             }
             val result = pluginLoader.callExport(pluginId, hookFn, params, timeoutMs = 8000L)
             if (result.isFailure) {

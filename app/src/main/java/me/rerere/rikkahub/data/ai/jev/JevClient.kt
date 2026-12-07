@@ -79,7 +79,7 @@ class JevClient(
         JevProvider.Default -> "https://api.typesafe.ai" to "jev-latest"
         JevProvider.GoogleGeminiFree -> "https://generativelanguage.googleapis.com" to ""
         JevProvider.CloudflareWorkersAi -> "" to ""
-        JevProvider.OllamaCloud -> "" to "",
+        JevProvider.OllamaCloud -> "" to ""
     }
 
     /**

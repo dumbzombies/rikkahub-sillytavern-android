@@ -126,8 +126,8 @@ data class TelegramMessage(
  */
 fun parseUpdates(jsonArray: JsonArray): List<TelegramUpdate> {
     return jsonArray.mapNotNull { updateObj ->
-        val updateId = updateObj["update_id"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: return@mapNotNull null
-        val messageObj = updateObj["message"]?.jsonObject ?: return@mapNotNull null
+        val updateId = updateObj.jsonObject["update_id"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: return@mapNotNull null
+        val messageObj = updateObj.jsonObject["message"]?.jsonObject ?: return@mapNotNull null
         val chatObj = messageObj["chat"]?.jsonObject ?: return@mapNotNull null
         val chatId = chatObj["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
         val fromObj = messageObj["from"]?.jsonObject
