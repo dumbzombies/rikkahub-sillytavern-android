@@ -15,12 +15,6 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Write signing secret
-        env:
-          SIGN_PASS: ${{ secrets.HUADENG_SIGN_PASS }}
-        run: |
-          echo "keyPassword=${SIGN_PASS}" > local.properties
-          echo "storePassword=${SIGN_PASS}" >> local.properties
       - name: Compile
         run: ./gradlew :app:compileDebugKotlin --stacktrace --no-daemon
       - name: Headless unit tests (smoke)
