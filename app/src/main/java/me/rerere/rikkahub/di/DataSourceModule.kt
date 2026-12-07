@@ -192,11 +192,22 @@ val dataSourceModule = module {
 
     single {
         val ctx: android.content.Context = get()
+        val settingsStore: SettingsStore = get()
+        val settings = runCatching { settingsStore.get() }.getOrNull()
+        val backend = settings?.huadengSettings?.workspaceBackend
+            ?: me.rerere.rikkahub.data.datastore.WorkspaceBackendType.PROOT.name
+        val shellRunner: me.rerere.workspace.WorkspaceShellRunner = if (
+            backend == me.rerere.rikkahub.data.datastore.WorkspaceBackendType.TERMUX.name
+        ) {
+            me.rerere.workspace.TermuxWorkspaceShellRunner(ctx)
+        } else {
+            ProotShellRunner(
+                nativeLibraryDir = java.io.File(ctx.applicationInfo.nativeLibraryDir),
+            )
+        }
         me.rerere.workspace.WorkspaceManager(
             baseDir = java.io.File(ctx.filesDir, "workspaces"),
-            shellRunner = ProotShellRunner(
-                nativeLibraryDir = java.io.File(ctx.applicationInfo.nativeLibraryDir),
-            ),
+            shellRunner = shellRunner,
             bindMounts = listOf(
                 WorkspaceBindMount(
                     source = java.io.File(ctx.filesDir, FileFolders.SKILLS).apply { mkdirs() },

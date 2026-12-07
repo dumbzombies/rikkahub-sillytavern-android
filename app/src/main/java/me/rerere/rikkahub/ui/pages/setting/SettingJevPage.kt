@@ -40,10 +40,9 @@ import me.rerere.hugeicons.stroke.Alert02
 import me.rerere.hugeicons.stroke.Brain
 import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.rikkahub.R
-import me.rerere.rikkahub.data.ai.jev.JEV_DEFAULT_BASE_URL
-import me.rerere.rikkahub.data.ai.jev.JEV_DEFAULT_MODEL
 import me.rerere.rikkahub.data.ai.jev.resolveJevEndpoint
 import me.rerere.rikkahub.data.datastore.HuaDengSettings
+import me.rerere.rikkahub.data.datastore.JevProvider
 import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.ui.components.Switch
@@ -69,10 +68,12 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
     var baseUrl by remember(huaDeng) { mutableStateOf(huaDeng.jevBaseUrl) }
     var apiKey by remember(huaDeng) { mutableStateOf(huaDeng.jevApiKey) }
     var model by remember(huaDeng) { mutableStateOf(huaDeng.jevModel) }
+    var provider by remember(huaDeng) { mutableStateOf(huaDeng.jevProvider) }
     LaunchedEffect(huaDeng) {
         baseUrl = huaDeng.jevBaseUrl
         apiKey = huaDeng.jevApiKey
         model = huaDeng.jevModel
+        provider = huaDeng.jevProvider
     }
 
     fun updateHuaDeng(newValue: HuaDengSettings) {
@@ -80,18 +81,29 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
     }
 
     fun commitAll() {
-        val url = baseUrl.trim().ifEmpty { JEV_DEFAULT_BASE_URL }
+        val url = baseUrl.trim()
         val key = apiKey.trim()
-        val newModel = model.trim().ifEmpty { JEV_DEFAULT_MODEL }
-        if (url != huaDeng.jevBaseUrl || key != huaDeng.jevApiKey || newModel != huaDeng.jevModel) {
-            updateHuaDeng(huaDeng.copy(jevBaseUrl = url, jevApiKey = key, jevModel = newModel))
+        val newModel = model.trim()
+        val newProvider = provider
+        if (url != huaDeng.jevBaseUrl
+            || key != huaDeng.jevApiKey
+            || newModel != huaDeng.jevModel
+            || newProvider != huaDeng.jevProvider
+        ) {
+            updateHuaDeng(huaDeng.copy(
+                jevBaseUrl = url,
+                jevApiKey = key,
+                jevModel = newModel,
+                jevProvider = newProvider,
+            ))
         }
     }
 
-    val dirty = baseUrl.trim().ifEmpty { JEV_DEFAULT_BASE_URL } != huaDeng.jevBaseUrl ||
-        apiKey.trim() != huaDeng.jevApiKey ||
-        model.trim().ifEmpty { JEV_DEFAULT_MODEL } != huaDeng.jevModel
-    val configured = huaDeng.jevApiKey.isNotBlank() && huaDeng.jevBaseUrl.isValidHttpUrl()
+    val dirty = baseUrl.trim() != huaDeng.jevBaseUrl
+        || apiKey.trim() != huaDeng.jevApiKey
+        || model.trim() != huaDeng.jevModel
+        || provider != huaDeng.jevProvider
+    val configured = huaDeng.jevApiKey.isNotBlank() && (huaDeng.jevBaseUrl.isValidHttpUrl() || huaDeng.jevBaseUrl.isBlank())
     val anyTakeover = huaDeng.jevTakeoverMemory || huaDeng.jevJudgeTool
     // 第三方中转/自建代理要照着这个填，所以显示拼好的完整端点而不是只给个域名
     val endpoint = remember(baseUrl) { resolveJevEndpoint(baseUrl) }

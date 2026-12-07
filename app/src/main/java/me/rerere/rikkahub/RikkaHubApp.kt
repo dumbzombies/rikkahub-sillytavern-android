@@ -6,12 +6,14 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.util.Log
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.ComposeFoundationFlags
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.tooling.ComposeStackTraceMode
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.Lifecycle
@@ -73,6 +75,21 @@ class RikkaHubApp : Application() {
     override fun onCreate() {
         super.onCreate()
         trace("onCreate start")
+        // English-first: default application locale to English unless the user has explicitly
+        // chosen a language in settings (respect explicit override).
+        try {
+            // Check datastore directly for a user-chosen language tag.
+            val prefsFile = getSharedPreferences("settings", Context.MODE_PRIVATE)
+            val userLanguage = prefsFile.getString("app_locale", null)
+            if (!userLanguage.isNullOrBlank()) {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(userLanguage))
+            } else {
+                AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
+            }
+        } catch (e: Exception) {
+            // Fall back to English on any failure.
+            try { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en")) } catch (_: Exception) {}
+        }
         // 插件解密密钥依赖 APK 签名，必须在任何插件读取之前完成初始化
         me.rerere.rikkahub.plugin.crypto.PluginCrypto.init(this)
         trace("plugin crypto init")

@@ -22,6 +22,7 @@ import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.rikkahub.data.event.AppEvent
 import me.rerere.rikkahub.browser.buildBrowserTools
+import me.rerere.rikkahub.browser.cdp.CdpTools
 import me.rerere.rikkahub.data.ai.tools.local.buildPhoneUseTool
 import me.rerere.rikkahub.data.files.FilesManager
 import me.rerere.rikkahub.phoneuse.PhoneUseManager
@@ -177,6 +178,12 @@ sealed class LocalToolOption {
     @Serializable
     @SerialName("browser_agent")
     data object BrowserAgent : LocalToolOption()
+
+    /** Chrome CDP 浏览器代理：通过 Chrome DevTools Protocol 驱动任意 Chrome 标签页。
+     *  需要先 cdp_connect 到调试端点（adb forward / root / Shizuku）。 */
+    @Serializable
+    @SerialName("cdp_browser_agent")
+    data object CdpBrowserAgent : LocalToolOption()
 
     /** 设置控制：分级懒加载读写应用设置。 */
     @Serializable
@@ -516,6 +523,9 @@ class LocalTools(
     // 上游 2.5.6：图表展示工具
     val chartDisplayTool by lazy { buildChartDisplayTool() }
 
+    // CDP 浏览器工具：懒加载
+    val cdpTools by lazy { CdpTools(context) }
+
     // 通用文本差异对比（替换原先的二进制对比）
     val diffTextTool by lazy { buildDiffTextTool(context) }
     val showImageTool by lazy { buildShowImageTool(context) }
@@ -579,6 +589,10 @@ class LocalTools(
         if (options.contains(LocalToolOption.BrowserAgent)) {
             tools.addAll(buildBrowserTools(context, settingsStore))
         }
+        // CDP 浏览器代理：通过 Chrome DevTools Protocol 驱动任意 Chrome 标签页
+        if (options.contains(LocalToolOption.CdpBrowserAgent)) {
+            tools.addAll(cdpTools.allTools())
+        }
         if (options.contains(LocalToolOption.SettingsControl)) {
             tools.add(
                 buildSettingsControlTool(
@@ -638,6 +652,7 @@ fun LocalToolOption.groupId(): String = when (this) {
     LocalToolOption.SubAgent -> "subagent"
     LocalToolOption.PhoneUse, LocalToolOption.PhoneControlLegacy -> "phone"
     LocalToolOption.BrowserAgent -> "browser"
+    LocalToolOption.CdpBrowserAgent -> "cdp_browser"
     LocalToolOption.SettingsControl -> "settings"
     LocalToolOption.PluginAuthor -> "plugin"
 }

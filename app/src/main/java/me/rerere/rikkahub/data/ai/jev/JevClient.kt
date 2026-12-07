@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import me.rerere.rikkahub.data.datastore.JevProvider
 import me.rerere.rikkahub.data.datastore.SettingsStore
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -67,7 +68,19 @@ class JevClient(
         val apiKey: String,
         val model: String,
         val threshold: Double,
+        val provider: JevProvider,
     )
+
+    /**
+     * 各供应商的默认值：baseUrl / model / 认证头名。
+     * jevBaseUrl 为空时用供应商默认值；jevModel 为空时用供应商默认模型。
+     */
+    private fun providerDefaults(p: JevProvider): Pair<String, String> = when (p) {
+        JevProvider.Default -> "https://api.typesafe.ai" to "jev-latest"
+        JevProvider.GoogleGeminiFree -> "https://generativelanguage.googleapis.com" to ""
+        JevProvider.CloudflareWorkersAi -> "" to ""
+        JevProvider.OllamaCloud -> "" to "",
+    }
 
     /**
      * 返回 null 表示当前配置不可用（Key 未填或地址非法）。
@@ -75,12 +88,14 @@ class JevClient(
      */
     private suspend fun effectiveConfig(): Config? {
         val h = settingsStore.settingsFlow.value.huadengSettings
-        val base = h.jevBaseUrl.trim().trimEnd('/').ifEmpty { JEV_DEFAULT_BASE_URL }
-        if (!base.startsWith("http://") && !base.startsWith("https://")) return null
+        val provider = h.jevProvider
+        val (defaultBase, defaultModel) = providerDefaults(provider)
+        val base = h.jevBaseUrl.trim().trimEnd('/').ifEmpty { defaultBase }
+        if (base.isNotEmpty() && !base.startsWith("http://") && !base.startsWith("https://")) return null
         val key = h.jevApiKey.trim()
         if (key.isEmpty()) return null
-        val model = h.jevModel.trim().ifEmpty { JEV_DEFAULT_MODEL }
-        return Config(base, key, model, h.jevConfidenceThreshold.toDouble())
+        val model = h.jevModel.trim().ifEmpty { defaultModel }
+        return Config(base, key, model, h.jevConfidenceThreshold.toDouble(), provider)
     }
 
     /** 设置页用来判断要不要显示黄色提示 */
@@ -105,13 +120,7 @@ class JevClient(
         val body = JevJson.encodeToString(
             JevRequest(state = state, model = config.model, questions = questions)
         )
-        val url = resolveJevEndpoint(config.baseUrl)
-        val request = Request.Builder()
-            .url(url)
-            .header("Authorization", "Bearer ${config.apiKey}")
-            .header("Accept", "application/json")
-            .post(body.toRequestBody(JSON_MEDIA_TYPE))
-            .build()
+        val request = buildRequest(config, body)
 
         val response = withContext(Dispatchers.IO) { executeWithRetry(request) }
         val responseBody = withContext(Dispatchers.IO) { response.use { it.body?.string().orEmpty() } }
@@ -138,6 +147,37 @@ class JevClient(
                 )
             }
         }.toMap()
+    }
+
+    /** 根据供应商构建请求：处理不同的认证方式和 URL 路径 */
+    private fun buildRequest(config: Config, body: String): Request {
+        val builder = Request.Builder()
+            .header("Accept", "application/json")
+            .post(body.toRequestBody(JSON_MEDIA_TYPE))
+
+        return when (config.provider) {
+            JevProvider.Default -> builder
+                .url(resolveJevEndpoint(config.baseUrl))
+                .header("Authorization", "Bearer ${config.apiKey}")
+                .build()
+            JevProvider.GoogleGeminiFree -> {
+                // Google Generative Language API: key as query param
+                val url = "${config.baseUrl.trimEnd('/')}/v1beta/models/${config.model}:generateContent?key=${config.apiKey}"
+                builder.url(url).build()
+            }
+            JevProvider.CloudflareWorkersAi -> {
+                // Cloudflare Workers AI: /v1/models/{model} with Bearer auth
+                val url = "${config.baseUrl.trimEnd('/')}/v1/models/${config.model}"
+                builder.url(url).header("Authorization", "Bearer ${config.apiKey}").build()
+            }
+            JevProvider.OllamaCloud -> {
+                // Ollama-compatible: /api/generate with optional Bearer auth
+                val url = "${config.baseUrl.trimEnd('/')}/api/generate"
+                val b = builder.url(url)
+                if (config.apiKey.isNotBlank()) b.header("Authorization", "Bearer ${config.apiKey}")
+                b.build()
+            }
+        }
     }
 
     /**

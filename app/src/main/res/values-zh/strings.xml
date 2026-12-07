@@ -3672,6 +3672,12 @@
   <string name="setting_browser_snapshot_compact">精简</string>
   <string name="setting_browser_snapshot_standard">标准</string>
   <string name="setting_browser_snapshot_detailed">详细</string>
+  <string name="setting_browser_cdp_title">CDP 浏览器代理</string>
+  <string name="setting_browser_cdp_desc">通过 Chrome DevTools Protocol 驱动任意 Chrome 标签页（adb forward / root / Shizuku）</string>
+  <string name="setting_browser_cdp_enabled">启用 CDP 浏览器</string>
+  <string name="setting_browser_cdp_enabled_desc">CDP 浏览器工具的总开关（cdp_navigate, cdp_click, cdp_type, cdp_screenshot, cdp_eval）</string>
+  <string name="setting_browser_cdp_endpoint">CDP WebSocket 端点</string>
+  <string name="setting_browser_cdp_endpoint_desc">ws:// 调试器 URL，如 ws://localhost:9222/devtools/page/abc123</string>
   <string name="setting_page_app_icon">应用图标</string>
   <string name="setting_app_icon_rabbit">兔盔</string>
   <string name="setting_app_icon_cat_body">探喵</string>
@@ -3685,6 +3691,8 @@
   <string name="local_tool_plugin_author_desc">让助手直接编写、安装、导出和删除插件</string>
   <string name="local_tool_browser_agent_title">AI 浏览器</string>
   <string name="local_tool_browser_agent_desc">在屏幕上开一个真实浏览器，助手可以读取、点击、输入和截图</string>
+  <string name="local_tool_cdp_browser_agent_title">CDP 浏览器</string>
+  <string name="local_tool_cdp_browser_agent_desc">通过 Chrome DevTools Protocol 驱动任意 Chrome 标签页（cdp_navigate / cdp_click / cdp_type / cdp_screenshot / cdp_eval）</string>
   <string name="assistant_page_local_tools_phone_use_title">Phone Use</string>
   <string name="assistant_page_local_tools_phone_use_desc">允许 AI 读取屏幕并操作此手机上的其他应用</string>
   <string name="assistant_page_local_tools_phone_use_service_off">无障碍服务已关闭。请将此开关关闭再打开，以进入设置。若该选项在系统中呈灰色不可用，请先在\"应用信息\"中为此应用允许受限设置。并且将应用的自启动开关打开，可以避免无障碍权限被频繁收回。</string>

@@ -303,6 +303,8 @@ data class HuaDengSettings(
     val preRequestHookToolName: String = "",
     // 工具入参模板，${last_user_message} 会替换成用户最新那句话
     val preRequestHookArgsTemplate: String = "{\"query\": \"\${last_user_message}\"}",
+    // 工作区后端：PROOT（本地 proot 根文件系统）或 TERMUX（通过 Termux intent 执行命令）
+    val workspaceBackend: String = WorkspaceBackendType.PROOT.name,
 
     // 每个对话单独绑定模式注入与世界书（关闭时跟随角色卡）
     val enableConversationPromptBinding: Boolean = false,
@@ -556,3 +558,11 @@ data class BackupReminderConfig(
     val intervalDays: Int = 7,
     val lastBackupTime: Long = 0L,
 )
+
+@Serializable
+enum class WorkspaceBackendType {
+    @SerialName("proot")
+    PROOT,
+    @SerialName("termux")
+    TERMUX,
+}

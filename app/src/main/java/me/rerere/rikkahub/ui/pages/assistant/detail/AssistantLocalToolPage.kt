@@ -494,6 +494,13 @@ private fun AssistantLocalToolContent(
                 title = R.string.local_tool_browser_agent_title,
                 description = R.string.local_tool_browser_agent_desc,
             )
+            // CDP 浏览器代理：通过 Chrome DevTools Protocol 驱动任意 Chrome 标签页
+            toolItem(
+                option = LocalToolOption.CdpBrowserAgent,
+                icon = HugeIcons.AiBrowser,
+                title = R.string.local_tool_cdp_browser_agent_title,
+                description = R.string.local_tool_cdp_browser_agent_desc,
+            )
             // 设置控制：按分组懒加载读写应用设置
             toolItem(
                 option = LocalToolOption.SettingsControl,

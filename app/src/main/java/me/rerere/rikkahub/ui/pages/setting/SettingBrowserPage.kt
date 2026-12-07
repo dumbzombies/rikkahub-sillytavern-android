@@ -189,6 +189,43 @@ fun SettingBrowserPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    title = { Text(stringResource(R.string.setting_browser_cdp_title)) },
+                ) {
+                    item(
+                        headlineContent = { Text(stringResource(R.string.setting_browser_cdp_enabled)) },
+                        supportingContent = { Text(stringResource(R.string.setting_browser_cdp_enabled_desc)) },
+                        trailingContent = {
+                            Switch(
+                                checked = browser.cdpEnabled,
+                                onCheckedChange = { value ->
+                                    vm.updateSettings {
+                                        it.copy(browserSettings = it.browserSettings.copy(cdpEnabled = value))
+                                    }
+                                },
+                            )
+                        },
+                    )
+                    item(
+                        headlineContent = { Text(stringResource(R.string.setting_browser_cdp_endpoint)) },
+                        supportingContent = { Text(stringResource(R.string.setting_browser_cdp_endpoint_desc)) },
+                    ) {
+                        OutlinedTextField(
+                            value = browser.cdpEndpoint,
+                            onValueChange = { value ->
+                                vm.updateSettings {
+                                    it.copy(browserSettings = it.browserSettings.copy(cdpEndpoint = value))
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                        )
+                    }
+                }
+            }
+
+            item {
+                CardGroup(
+                    modifier = Modifier.padding(horizontal = 8.dp),
                     title = { Text(stringResource(R.string.setting_browser_sites)) },
                 ) {
                     formItem(

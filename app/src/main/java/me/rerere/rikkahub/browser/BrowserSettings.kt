@@ -40,6 +40,9 @@ data class BrowserSettings(
     val keepScreenshots: Int = 20,
     val taobaoRulesEnabled: Boolean = false,
     val backend: String = "cdp",
+    // ── CDP 浏览器代理设置 ──
+    val cdpEnabled: Boolean = false,
+    val cdpEndpoint: String = "",
 ) {
     val allowDomains: List<String>
         get() = splitDomains(domainAllowList)

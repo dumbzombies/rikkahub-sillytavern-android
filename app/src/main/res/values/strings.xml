@@ -2769,6 +2769,9 @@
   <string name="weixin_bot_what_is_desc">Turn your WeChat account into an AI entry point: when others (or you) message this account, the linked character card replies. It is like an extra WeChat channel for the character card; AI/memory/tools all use that character card\'s.</string>
   <string name="workspace_page_title">Workspace</string>
   <string name="workspace_page_create">Create Workspace</string>
+  <string name="workspace_backend_proot">Proot (Local Rootfs)</string>
+  <string name="workspace_backend_termux">Termux (Intent-based)</string>
+  <string name="workspace_backend_select_title">Workspace Backend</string>
   <string name="workspace_page_rename">Rename Workspace</string>
   <string name="workspace_page_delete">Delete Workspace</string>
   <string name="workspace_page_delete_confirm">This will delete workspace metadata and local files, and clear all Character Card bindings referencing it.</string>
@@ -3681,6 +3684,14 @@
   <string name="setting_browser_snapshot_compact">Compact</string>
   <string name="setting_browser_snapshot_standard">Standard</string>
   <string name="setting_browser_snapshot_detailed">Detailed</string>
+  <string name="setting_browser_cdp_title">CDP Browser Agent</string>
+  <string name="setting_browser_cdp_desc">Drive any Chrome tab via Chrome DevTools Protocol (adb forward / root / Shizuku)</string>
+  <string name="setting_browser_cdp_enabled">Enable CDP browser</string>
+  <string name="setting_browser_cdp_enabled_desc">Master switch for CDP-based browser tools (cdp_navigate, cdp_click, cdp_type, cdp_screenshot, cdp_eval)</string>
+  <string name="setting_browser_cdp_endpoint">CDP WebSocket endpoint</string>
+  <string name="setting_browser_cdp_endpoint_desc">ws:// debugger URL, e.g. ws://localhost:9222/devtools/page/abc123</string>
+  <string name="local_tool_cdp_browser_agent_title">CDP Browser</string>
+  <string name="local_tool_cdp_browser_agent_desc">Drive a real Chrome tab via Chrome DevTools Protocol (cdp_navigate / cdp_click / cdp_type / cdp_screenshot / cdp_eval)</string>
   <string name="setting_page_app_icon">App Icon</string>
   <string name="setting_app_icon_rabbit">Bunny</string>
   <string name="setting_app_icon_cat_body">Peek Cat</string>

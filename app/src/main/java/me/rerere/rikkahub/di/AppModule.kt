@@ -10,6 +10,7 @@ import me.rerere.rikkahub.data.ai.tools.LocalTools
 import me.rerere.rikkahub.phoneuse.PhoneUseManager
 import me.rerere.rikkahub.data.event.AppEventBus
 import me.rerere.rikkahub.data.qq.QqBotClient
+import me.rerere.rikkahub.data.telegram.TelegramBotClient
 import me.rerere.rikkahub.data.weixin.WeixinBotClient
 import me.rerere.rikkahub.service.ChatNotificationManager
 import me.rerere.rikkahub.service.ChatService
@@ -43,6 +44,10 @@ val appModule = module {
     // 微信 Bot / QQ Bot API 客户端（复用全局 OkHttpClient，各自按需覆写超时）
     single {
         WeixinBotClient(get<OkHttpClient>())
+    }
+
+    single {
+        TelegramBotClient(get())
     }
 
     single {

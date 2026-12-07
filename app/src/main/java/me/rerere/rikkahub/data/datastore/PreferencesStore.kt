@@ -112,6 +112,7 @@ class SettingsStore internal constructor(
         val HUADENG_SETTINGS = stringPreferencesKey("huadeng_settings")
         val WECHAT_BOT_SETTING = stringPreferencesKey("wechat_bot_setting")
         val QQ_BOT_SETTING = stringPreferencesKey("qq_bot_setting")
+        val TELEGRAM_BOT_SETTING = stringPreferencesKey("telegram_bot_setting")
         val PROACTIVE_MESSAGE_SETTING = stringPreferencesKey("proactive_message_setting")
         val SECURITY_SETTING = stringPreferencesKey("security_setting")
         val BROWSER_SETTINGS = stringPreferencesKey("browser_settings")
