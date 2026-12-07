@@ -84,13 +84,13 @@ class CdpClient private constructor(
 
                 override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
                     webSocket.close(1000, null)
-                    connectedClient?._connected.value = false
+                    connectedClient?._connected?.value = false
                     connectedClient?.failAllPending("WebSocket closing: $code $reason")
                     completer.completeExceptionally(IOException("WebSocket closed: $code $reason"))
                 }
 
                 override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
-                    connectedClient?._connected.value = false
+                    connectedClient?._connected?.value = false
                     connectedClient?.failAllPending(t.message ?: t.toString())
                     if (!completer.isCompleted) {
                         completer.completeExceptionally(t)
