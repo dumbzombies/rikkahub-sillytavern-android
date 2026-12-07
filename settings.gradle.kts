@@ -44,3 +44,5 @@ include(":workspace")
 include(":app:baselineprofile")
 include(":mediagen")
 include(":oauth")
+
+include(":vscreen")
