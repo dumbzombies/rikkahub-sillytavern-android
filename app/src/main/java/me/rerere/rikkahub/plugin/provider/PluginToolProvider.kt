@@ -33,6 +33,9 @@ class PluginToolProvider(
         isLenient = true
     }
 
+    suspend fun callExport(pluginId: String, functionName: String, params: JsonElement): Result<JsonElement> =
+        pluginLoader.callExport(pluginId, functionName, params, timeoutMs = 8000L)
+
     /**
      * 获取所有插件提供的工具
      * 会等待插件初始化完成，确保竞态条件下不会返回空列表
