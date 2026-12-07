@@ -77,12 +77,15 @@ import me.rerere.hugeicons.stroke.FileAudio
 import me.rerere.hugeicons.stroke.FileVideo
 import me.rerere.hugeicons.stroke.FolderOpen
 import me.rerere.rikkahub.R
+import me.rerere.rikkahub.data.datastore.SettingsStore
+import me.rerere.rikkahub.data.datastore.WorkspaceBackendType
 import me.rerere.rikkahub.data.db.entity.ManagedFileEntity
 import me.rerere.rikkahub.data.files.FileFolders
 import me.rerere.rikkahub.data.files.FilesManager
 import me.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
 import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
+import me.rerere.rikkahub.ui.context.LocalSettings
 import me.rerere.rikkahub.ui.context.LocalToaster
 import me.rerere.rikkahub.ui.theme.CustomColors
 import me.rerere.rikkahub.utils.fileSizeToString
@@ -205,6 +208,8 @@ fun SettingFilesPage(
                     end = innerPadding.calculateEndPadding(layoutDirection),
                 )
         ) {
+            WorkspaceBackendPicker()
+
             FolderRow(
                 folders = folders,
                 selectedFolder = selectedFolder,
@@ -451,5 +456,54 @@ private fun FileItem(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun WorkspaceBackendPicker(
+    settingsStore: SettingsStore = koinInject(),
+    settings: Settings = LocalSettings.current,
+) {
+    val currentBackend = settings.huadengSettings.workspaceBackend
+    val scope = rememberCoroutineScope()
+
+    CardGroup(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+        item(
+            headlineContent = { Text(stringResource(R.string.workspace_backend_select_title)) },
+            supportingContent = { Text(stringResource(R.string.workspace_backend_select_desc)) },
+            trailingContent = {
+                Row(
+                    modifier = Modifier.padding(end = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    WorkspaceBackendType.entries.forEach { backend ->
+                        val isSelected = currentBackend == backend.name
+                        RadioButton(
+                            selected = isSelected,
+                            onClick = {
+                                if (!isSelected) {
+                                    scope.launch {
+                                        settingsStore.update {
+                                            it.copy(
+                                                huadengSettings = it.huadengSettings.copy(
+                                                    workspaceBackend = backend.name
+                                                )
+                                            )
+                                        }
+                                    }
+                                }
+                            },
+                        )
+                        Text(
+                            text = when (backend) {
+                                WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot)
+                                WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+        )
     }
 }

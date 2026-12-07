@@ -2799,9 +2799,12 @@
   <string name="weixin_bot_what_is_desc">Turn your WeChat account into an AI entry point: when others (or you) message this account, the linked character card replies. It is like an extra WeChat channel for the character card; AI/memory/tools all use that character card\'s.</string>
   <string name="workspace_page_title">Workspace</string>
   <string name="workspace_page_create">Create Workspace</string>
+  <string name="workspace_backend_select_title">Workspace Backend</string>
+  <string name="workspace_backend_select_desc">Choose how commands are executed in workspaces</string>
   <string name="workspace_backend_proot">Proot (Local Rootfs)</string>
   <string name="workspace_backend_termux">Termux (Intent-based)</string>
-  <string name="workspace_backend_select_title">Workspace Backend</string>
+  <string name="workspace_backend_proot_desc">Run commands in a local proot environment with downloaded rootfs</string>
+  <string name="workspace_backend_termux_desc">Execute commands via Termux app intents (requires Termux installed)</string>
   <string name="workspace_page_rename">Rename Workspace</string>
   <string name="workspace_page_delete">Delete Workspace</string>
   <string name="workspace_page_delete_confirm">This will delete workspace metadata and local files, and clear all Character Card bindings referencing it.</string>

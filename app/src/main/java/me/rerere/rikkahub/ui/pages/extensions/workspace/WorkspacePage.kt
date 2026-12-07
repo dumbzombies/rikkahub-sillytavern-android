@@ -30,20 +30,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.FolderCode
 import me.rerere.hugeicons.stroke.PencilEdit01
+import me.rerere.hugeicons.stroke.Settings03
+import me.rerere.hugeicons.stroke.Tick02
 import me.rerere.rikkahub.Screen
 import me.rerere.rikkahub.data.db.entity.WorkspaceEntity
-import androidx.compose.ui.res.stringResource
+import me.rerere.rikkahub.data.datastore.WorkspaceBackendType
 import me.rerere.rikkahub.R
 import me.rerere.rikkahub.ui.components.ai.ExtensionEmptyState
 import me.rerere.rikkahub.ui.components.nav.BackButton
+import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.rikkahub.ui.components.ui.CardGroupIcon
 import me.rerere.rikkahub.ui.components.ui.ItemAction
 import me.rerere.rikkahub.ui.components.ui.ItemActionMenu
@@ -57,10 +62,12 @@ import org.koin.androidx.compose.koinViewModel
 fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
     val navController = LocalNavController.current
     val workspaces by vm.workspaces.collectAsStateWithLifecycle()
+    val backend by vm.workspaceBackend.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var editTarget by remember { mutableStateOf<WorkspaceEntity?>(null) }
     var deleteTarget by remember { mutableStateOf<WorkspaceEntity?>(null) }
+    var showBackendDialog by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -69,6 +76,11 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
                 navigationIcon = { BackButton() },
                 scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors,
+                actions = {
+                    androidx.compose.material3.IconButton(onClick = { showBackendDialog = true }) {
+                        Icon(HugeIcons.Settings03, contentDescription = stringResource(R.string.workspace_backend_select_title))
+                    }
+                },
             )
         },
         floatingActionButton = {
@@ -84,6 +96,22 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
             contentPadding = innerPadding + PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item {
+                CardGroup(
+                    title = { Text(stringResource(R.string.workspace_backend_select_title)) },
+                ) {
+                    item(
+                        headlineContent = { Text(stringResource(R.string.workspace_backend_select_title)) },
+                        supportingContent = { Text(when (backend) {
+                            WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot)
+                            WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux)
+                        }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Settings03) },
+                        onClick = { showBackendDialog = true },
+                    )
+                }
+            }
+
             if (workspaces.isEmpty()) {
                 item {
                     ExtensionEmptyState(
@@ -144,6 +172,75 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
     ) {
         Text(stringResource(R.string.workspace_page_delete_confirm))
     }
+
+    AlertDialog(
+        onDismissRequest = { showBackendDialog = false },
+        confirmButton = {
+            TextButton(onClick = { showBackendDialog = false }) {
+                Text(stringResource(R.string.common_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = { showBackendDialog = false }) {
+                Text(stringResource(R.string.common_cancel))
+            }
+        },
+        title = { Text(stringResource(R.string.workspace_backend_select_title)) },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                WorkspaceBackendType.entries.forEach { backendType ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = when (backendType) {
+                                    WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot)
+                                    WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux)
+                                },
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                            Text(
+                                text = when (backendType) {
+                                    WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot_desc)
+                                    WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux_desc)
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        if (backend == backendType) {
+                            Icon(
+                                imageVector = HugeIcons.Tick02,
+                                contentDescription = stringResource(R.string.common_selected),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                    .clickable {
+                        vm.setWorkspaceBackend(backendType)
+                        showBackendDialog = false
+                    }
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    if (backendType != WorkspaceBackendType.TERMUX) {
+                        androidx.compose.material3.Divider()
+                    }
+                }
+            }
+            .padding(16.dp)
+        },
+        properties = androidx.compose.material3.AlertDialogDefaults.Properties(
+            dismissButton = { Text(stringResource(R.string.common_cancel)) },
+        ),
+    )
 }
 
 @Composable
@@ -199,52 +296,8 @@ private fun WorkspaceItem(
                         destructive = true,
                         onClick = onDelete,
                     ),
-                )
+                ),
             )
         }
     }
-}
-
-@Composable
-private fun EditWorkspaceDialog(
-    title: String,
-    initialName: String,
-    existingNames: Set<String>,
-    onDismiss: () -> Unit,
-    onConfirm: (String) -> Unit,
-) {
-    var name by rememberSaveable(initialName) { mutableStateOf(initialName) }
-    val trimmedName = name.trim()
-    val isDuplicate = trimmedName.isNotEmpty() && trimmedName in existingNames
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(stringResource(R.string.workspace_page_name)) },
-                singleLine = true,
-                isError = isDuplicate,
-                supportingText = if (isDuplicate) {
-                    { Text(stringResource(R.string.workspace_page_name_duplicate)) }
-                } else null,
-            )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(trimmedName) },
-                enabled = name.isNotBlank() && !isDuplicate,
-            ) {
-                Text(stringResource(R.string.common_save))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.common_cancel))
-            }
-        },
-    )
 }

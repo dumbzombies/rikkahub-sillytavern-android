@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Environment
 import java.io.File
 import java.io.FileOutputStream
+import java.nio.charset.Charsets
 import java.util.concurrent.TimeUnit
 
 /**
