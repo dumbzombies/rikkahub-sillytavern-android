@@ -39,6 +39,7 @@ data class BrowserSettings(
     val showToolLog: Boolean = true,
     val keepScreenshots: Int = 20,
     val taobaoRulesEnabled: Boolean = false,
+    val backend: String = "cdp",
 ) {
     val allowDomains: List<String>
         get() = splitDomains(domainAllowList)
