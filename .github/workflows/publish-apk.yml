@@ -1,0 +1,37 @@
+name: publish-apk
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [build-debug]
+    types: [completed]
+
+jobs:
+  publish:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: dumbzombies/rikkahub-sillytavern-android
+          ref: huadeng
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: debug-apk
+          path: apk
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+      - name: Publish GitHub Release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          files: apk/*.apk
+          name: "RikkaHub fork — debug APK (huadeng)"
+          body: |
+            Auto-published from build-debug run ${{ github.event.workflow_run.id }}.
+            Sideload with: adb install -r app-debug.apk
+            (uninstall first if updating from the official build — signature differs.)
+          make_latest: true
+          prerelease: false
