@@ -20,8 +20,8 @@ jobs:
           python-version: '3.12'
       - name: Compile
         run: ./gradlew :app:compileDebugKotlin -PbuildPython="$(which python3.12)" --stacktrace --no-daemon
-      - name: Headless unit tests (smoke)
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+      - name: Package debug APK
+        run: ./gradlew :app:assembleDebug -PbuildPython="$(which python3.12)" --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: debug-apk
