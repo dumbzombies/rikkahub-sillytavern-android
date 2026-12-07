@@ -96,6 +96,9 @@ data class PluginManifest(
      */
     val providers: JsonElement? = null,
 
+    /** 插件声明的供应商钩子：beforeRequest / afterResponse 为 JS 函数名 */
+    val providerHook: PluginProviderHook? = null,
+
     /** 前端脚本：仅在前端 WebView 模式注入，兼容酒馆助手那类插件 */
     val frontend: PluginFrontend? = null,
 
@@ -115,7 +118,13 @@ data class PluginManifest(
     val miniApps: List<PluginMiniApp> = emptyList(),
 )
 
-/** 侧边栏小程序（纯 WebView，不需要聊天） */
+/** 供应商钩子 (JS function names) */
+@Serializable
+data class PluginProviderHook(
+    val beforeRequest: String? = null,
+    val afterResponse: String? = null,
+)
+
 @Serializable
 data class PluginMiniApp(
     val id: String,

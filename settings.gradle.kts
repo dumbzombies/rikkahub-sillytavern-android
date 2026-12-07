@@ -46,3 +46,4 @@ include(":mediagen")
 include(":oauth")
 
 include(":vscreen")
+include(":bots-telegram")
