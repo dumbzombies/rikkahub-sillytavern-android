@@ -1,14 +1,14 @@
 package me.rerere.rikkahub.data.ai.transformers
 
 import android.util.Log
-import me.rerere.rikkahub.plugin.loader.PluginLoader
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.UIMessage
 import me.rerere.rikkahub.data.datastore.findProvider
 import me.rerere.rikkahub.plugin.loader.PluginLoader
-import kotlinx.serialization.json.put
+import me.rerere.rikkahub.utils.JsonInstant
 
 private const val TAG = "PluginJsInputTransformer"
 
@@ -23,11 +23,6 @@ private const val TAG = "PluginJsInputTransformer"
 class PluginJsInputTransformer(
     private val pluginLoader: PluginLoader,
 ) : InputMessageTransformer {
-
-    private val json = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
-    }
 
     override suspend fun transform(
         ctx: TransformerContext,
