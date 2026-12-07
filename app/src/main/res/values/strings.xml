@@ -757,11 +757,11 @@
   <string name="language_french">🇫🇷 Français</string>
   <string name="language_german">🇩🇪 Deutsch</string>
   <string name="language_italian">🇮🇹 Italiano</string>
-  <string name="language_japanese">🇯🇵 日本語</string>
+  <string name="language_japanese">🇯🇵 Japanese</string>
   <string name="language_korean">🇰🇷 한국어</string>
-  <string name="language_simplified_chinese">🇨🇳 简体中文</string>
+  <string name="language_simplified_chinese">🇨🇳 Simplified Chinese</string>
   <string name="language_spanish">🇪🇸 Español</string>
-  <string name="language_traditional_chinese">🇨🇳 繁體中文</string>
+  <string name="language_traditional_chinese">🇨🇳 Traditional Chinese</string>
   <string name="life_calendar_all_day">All day</string>
   <string name="life_calendar_all_day_desc">A day that needs no exact time</string>
   <string name="life_calendar_date_title">%3$s, %1$d/%2$d</string>
@@ -1438,6 +1438,29 @@
   <string name="qq_bot_title">QQ Bot</string>
   <string name="qq_bot_what_is">What is QQ Bot</string>
   <string name="qq_bot_what_is_desc">Turn your QQ bot into an AI entry point: when someone private-messages your bot, the current character card replies. Only private messages are handled.</string>
+  <string name="telegram_bot_title">Telegram Bot</string>
+  <string name="telegram_bot_section_about">About</string>
+  <string name="telegram_bot_what_is">What is Telegram Bot</string>
+  <string name="telegram_bot_what_is_desc">Turn your Telegram bot into an AI entry point: when someone private-messages your bot, the current character card replies. Only private messages are handled.</string>
+  <string name="telegram_bot_how_to_get_token">How to get Bot Token</string>
+  <string name="telegram_bot_how_to_get_token_desc">1. Open @BotFather on Telegram and send /newbot\\n2. Follow the prompts to create a bot and get the Bot Token\\n3. Copy and paste it below</string>
+  <string name="telegram_bot_linked_assistant">Linked Character Card</string>
+  <string name="telegram_bot_linked_assistant_desc">Replies as: %1$s (tap to change)</string>
+  <string name="telegram_bot_section_credentials">Bot Credentials</string>
+  <string name="telegram_bot_token_placeholder">Bot token</string>
+  <string name="telegram_bot_allowed_ids">Allowed Chat IDs</string>
+  <string name="telegram_bot_allowed_ids_placeholder">Comma-separated chat IDs, e.g. 123456789,987654321</string>
+  <string name="telegram_bot_enable">Enable Telegram Bot</string>
+  <string name="telegram_bot_enable_desc">Starts long-polling to listen for private messages when enabled. Fill in the Bot Token first.</string>
+  <string name="telegram_bot_credentials_missing_warning">⚠ Credentials missing</string>
+  <string name="telegram_bot_credentials_missing_desc">Please fill in the Bot Token before enabling</string>
+  <string name="telegram_bot_section_run">Run</string>
+  <string name="telegram_bot_run_hint">Run Hint</string>
+  <string name="telegram_bot_run_hint_desc">Long-polling runs in the background. Only messages from allowed chat IDs are processed.</string>
+  <string name="telegram_bot_notification_running_title">Telegram Bot running</string>
+  <string name="telegram_bot_notification_running_text">Listening for Telegram private messages</string>
+  <string name="risk_telegram_bot_title">Enable Telegram Bot?</string>
+  <string name="risk_telegram_bot_message">Once enabled, Telegram private chat messages will be sent to the AI for processing and answered automatically. Keep your bot token safe to avoid abuse.</string>
   <string name="quick_messages_page_add_title">Add Quick Message</string>
   <string name="quick_messages_page_delete_message">Are you sure you want to delete "%s"? This action cannot be undone.</string>
   <string name="quick_messages_page_delete_title">Delete Quick Message</string>
@@ -1573,7 +1596,7 @@
   <string name="setting_asr_configure_mimo_language_desc">Optional language hint: auto, zh, or en. Leave empty to use server default (auto)</string>
   <string name="setting_asr_configure_mimo_sample_rate_desc">PCM recording sample rate in Hz, 16000 is recommended for ASR</string>
   <string name="setting_asr_configure_mimo_segment_desc">Auto-flush buffered audio every N seconds during recording. 0 disables auto-segmentation (single request on stop, max ~3.9 min at 16kHz)</string>
-  <string name="setting_asr_configure_step_api_key_desc">StepFun (阶跃星辰) API key, obtained from https://platform.stepfun.com/interface-key</string>
+  <string name="setting_asr_configure_step_api_key_desc">StepFun API key, obtained from https://platform.stepfun.com/interface-key</string>
   <string name="setting_asr_configure_step_base_url_desc">Step ASR base URL. Use https://api.stepfun.com for China, https://api.stepfun.ai for international</string>
   <string name="setting_asr_configure_step_model_desc">Step ASR model name, e.g. stepaudio-2.5-asr (flagship, cheapest) or step-asr</string>
   <string name="setting_asr_configure_step_language_desc">Optional language hint: auto, zh, or en. Leave empty to use server default (auto)</string>
@@ -1708,7 +1731,7 @@
   <string name="setting_display_page_hide_top_bar_list_title">Hide Top Bar List Button</string>
   <string name="setting_display_page_live_update_notification">Live Update Notification</string>
   <string name="setting_display_page_live_update_notification_desc">Show real-time notification updates during message generation (Android 15+)</string>
-  <string name="setting_display_page_message_jumper_position_desc">Move  Message Jumper to left side</string>
+  <string name="setting_display_page_message_jumper_position_desc">Move Message Jumper to left side</string>
   <string name="setting_display_page_message_jumper_position_title">Message Jumper Position</string>
   <string name="setting_display_page_notification_message_generated">Enable notification after message generated</string>
   <string name="setting_display_page_notification_message_generated_desc">Show a notification when a message is generated if the app is not in the foreground</string>
@@ -2016,6 +2039,11 @@
   <string name="setting_page_huadeng_title">Compatibility</string>
   <string name="setting_page_huadeng_title_desc">Connection fixes, empty-response fallback, content pruning, context compression, tavern mode</string>
   <string name="setting_page_jev">Jev Decisions</string>
+  <string name="setting_page_jev_provider">Provider</string>
+  <string name="jev_provider_default">Default (TypeSafe)</string>
+  <string name="jev_provider_google_gemini_free">Google Gemini Free</string>
+  <string name="jev_provider_cloudflare_workers_ai">Cloudflare Workers AI</string>
+  <string name="jev_provider_ollama_cloud">Ollama Cloud</string>
   <string name="setting_page_jev_about">About</string>
   <string name="setting_page_jev_active_desc">Enabled takeovers run through Jev. Anything it fails or is unsure about silently falls back to the original logic.</string>
   <string name="setting_page_jev_active_title">Jev is on duty</string>
@@ -2106,6 +2134,8 @@
   <string name="setting_page_providers_desc">Configure AI providers</string>
   <string name="setting_page_qq_bot">QQ Bot</string>
   <string name="setting_page_qq_bot_desc">Connect a QQ open-platform bot as a private-chat channel for the current character card</string>
+  <string name="setting_page_telegram_bot">Telegram Bot</string>
+  <string name="setting_page_telegram_bot_desc">Connect a Telegram bot as a private-chat channel for the current character card</string>
   <string name="setting_page_request_logs">Request Logs</string>
   <string name="setting_page_request_logs_desc">View HTTP request logs</string>
   <string name="setting_page_search_add_provider">Add Provider</string>
@@ -2179,8 +2209,8 @@
   <string name="setting_provider_page_api_base_url">API Base Url</string>
   <string name="setting_provider_page_api_key">API Key</string>
   <string name="setting_provider_page_api_path">API Path</string>
-  <string name="setting_provider_page_avaliable_models">Avaliable Models</string>
-  <string name="setting_provider_page_balance_info">"Get account balance "</string>
+  <string name="setting_provider_page_avaliable_models">Available Models</string>
+  <string name="setting_provider_page_balance_info">"Get account balance"</string>
   <string name="setting_provider_page_balance_json_key">Result Json Key</string>
   <string name="setting_provider_page_basic_settings">Basic Settings</string>
   <string name="setting_provider_page_chat_model">Chat</string>
@@ -2914,7 +2944,7 @@
   <string name="setting_provider_page_test_non_streaming">Non-streaming</string>
   <string name="setting_provider_page_test_streaming">Streaming</string>
   <string name="setting_provider_page_test_tool_call">Tool Call</string>
-  <string name="setting_provider_page_test_tool_called">Called: %1$s  Args: %2$s</string>
+  <string name="setting_provider_page_test_tool_called">Called: %1$s Args: %2$s</string>
   <string name="setting_provider_page_test_tool_not_called">Tool not called, response: %s</string>
   <string name="chat_generation_network_retrying">%1$s. Retrying (%2$d/%3$d)…</string>
   <string name="chat_generation_network_unknown_host">Unable to resolve server address</string>
@@ -3638,7 +3668,7 @@
   <string name="setting_model_page_memory_model_desc">Model used to organize conversations into long-term memory in the background; uses the fast model when not set</string>
   <string name="setting_model_page_memory_model_follow_fast">Same as fast model</string>
 
-  <!-- AI 浏览器代理 -->
+  <!-- AI Browser Agent -->
   <string name="browser_activity_label">AI Browser</string>
   <string name="local_tool_browser_agent_title">AI Browser</string>
   <string name="local_tool_browser_agent_desc">Open a visible browser the assistant can read, click, type and screenshot</string>
