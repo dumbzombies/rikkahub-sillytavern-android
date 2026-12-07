@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Environment
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.charset.Charsets
+import java.nio.charset.StandardCharsets
 import java.util.concurrent.TimeUnit
 
 /**
@@ -51,7 +51,7 @@ class TermuxWorkspaceShellRunner(
         val cwd = if (context.cwd.isNotBlank()) context.cwd else "."
         val script = buildScript(context.command, cwd, stdoutFile.absolutePath, stderrFile.absolutePath, exitFile.absolutePath)
         scriptFile.outputStream().use { out ->
-            out.write(script.toByteArray(Charsets.UTF_8))
+            out.write(script.toByteArray(StandardCharsets.UTF_8))
             out.flush()
         }
         scriptFile.setReadable(true, false)
@@ -87,10 +87,10 @@ class TermuxWorkspaceShellRunner(
             timedOut = true
         }
 
-        val stdout = if (stdoutFile.exists()) stdoutFile.readText(Charsets.UTF_8) else ""
-        val stderr = if (stderrFile.exists()) stderrFile.readText(Charsets.UTF_8) else ""
+        val stdout = if (stdoutFile.exists()) stdoutFile.readText(StandardCharsets.UTF_8) else ""
+        val stderr = if (stderrFile.exists()) stderrFile.readText(StandardCharsets.UTF_8) else ""
         val exitCode = if (exitFile.exists()) {
-            exitFile.readText(Charsets.UTF_8).trim().toIntOrNull() ?: -1
+            exitFile.readText(StandardCharsets.UTF_8).trim().toIntOrNull() ?: -1
         } else {
             -1
         }
