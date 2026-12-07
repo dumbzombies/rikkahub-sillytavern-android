@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.ui.pages.extensions.workspace
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -178,25 +179,27 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
         onDismissRequest = { showBackendDialog = false },
         confirmButton = {
             TextButton(onClick = { showBackendDialog = false }) {
-                Text(stringResource(R.string.common_ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = { showBackendDialog = false }) {
-                Text(stringResource(R.string.common_cancel))
+                Text(stringResource(R.string.common_confirm))
             }
         },
         title = { Text(stringResource(R.string.workspace_backend_select_title)) },
         text = {
             Column(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 WorkspaceBackendType.entries.forEach { backendType ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp),
+                            .clickable {
+                                vm.setWorkspaceBackend(backendType)
+                                showBackendDialog = false
+                            }
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Column(
@@ -206,6 +209,7 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
                                 text = when (backendType) {
                                     WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot)
                                     WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux)
+                                    else -> backendType.name
                                 },
                                 style = MaterialTheme.typography.bodyLarge,
                             )
@@ -213,6 +217,7 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
                                 text = when (backendType) {
                                     WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot_desc)
                                     WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux_desc)
+                                    else -> ""
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -221,26 +226,14 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
                         if (backend == backendType) {
                             Icon(
                                 imageVector = HugeIcons.Tick02,
-                                contentDescription = stringResource(R.string.common_selected),
+                                contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                             )
                         }
                     }
-                    .clickable {
-                        vm.setWorkspaceBackend(backendType)
-                        showBackendDialog = false
-                    }
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    if (backendType != WorkspaceBackendType.TERMUX) {
-                        androidx.compose.material3.Divider()
-                    }
                 }
             }
-            .padding(16.dp)
         },
-        properties = androidx.compose.material3.AlertDialogDefaults.Properties(
-            dismissButton = { Text(stringResource(R.string.common_cancel)) },
-        ),
     )
 }
 

@@ -205,7 +205,7 @@ fun SettingBrowserPage(vm: SettingVM = koinViewModel()) {
                             )
                         },
                     )
-                    item(
+                    formItem(
                         headlineContent = { Text(stringResource(R.string.setting_browser_cdp_endpoint)) },
                         supportingContent = { Text(stringResource(R.string.setting_browser_cdp_endpoint_desc)) },
                     ) {

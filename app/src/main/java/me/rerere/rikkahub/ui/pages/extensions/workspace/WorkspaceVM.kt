@@ -23,9 +23,12 @@ class WorkspaceVM(
     val workspaces = repository.listFlow()
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
-    val workspaceBackend = MutableStateFlow<WorkspaceBackendType>(
-        settingsStore.settingsFlow.value.huadengSettings.workspaceBackend.let { WorkspaceBackendType.valueOf(it) }
-    ).asStateFlow()
+    private val _workspaceBackend = MutableStateFlow(
+        runCatching {
+            WorkspaceBackendType.valueOf(settingsStore.settingsFlow.value.huadengSettings.workspaceBackend)
+        }.getOrDefault(WorkspaceBackendType.PROOT)
+    )
+    val workspaceBackend: kotlinx.coroutines.flow.StateFlow<WorkspaceBackendType> = _workspaceBackend.asStateFlow()
 
     fun create(name: String) {
         viewModelScope.launch {
@@ -50,11 +53,10 @@ class WorkspaceVM(
         viewModelScope.launch {
             settingsStore.update { settings ->
                 settings.copy(
-                    huadengSettings = settings.huadengSettings?.copy(workspaceBackend = backend.name)
-                        ?: HuaDengSettings(workspaceBackend = backend.name)
+                    huadengSettings = settings.huadengSettings.copy(workspaceBackend = backend.name)
                 )
             }
-            workspaceBackend.value = backend
+            _workspaceBackend.value = backend
         }
     }
 }
