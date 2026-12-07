@@ -16,6 +16,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonObject
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
@@ -217,12 +218,12 @@ class CdpTools(context: Context) {
                         nodeId
                     } else if (selector != null) {
                         val doc = client.send("DOM.getDocument")
-                        val rootId = doc["result"]["root"]["nodeId"].jsonPrimitive.int
+                        val rootId = doc["result"]!!.jsonObject["root"]!!.jsonObject["nodeId"]!!.jsonPrimitive.int
                         val res = client.send("DOM.querySelector", buildJsonObject {
                             put("nodeId", rootId)
                             put("selector", selector)
                         })
-                        val node = res["result"]["nodeId"]
+                        val node = res["result"]!!.jsonObject["nodeId"]
                         node.jsonPrimitive.int
                     } else {
                         throw BrowserFailure(BrowserError.BAD_ARGUMENT, "缺少 selector 或 node_id")
@@ -354,7 +355,7 @@ class CdpTools(context: Context) {
                         put("quality", quality)
                     })
 
-                    val data = result["result"]["data"]?.jsonPrimitive?.contentOrNull
+                    val data = result["result"]?.jsonObject?.get("data")?.jsonPrimitive?.contentOrNull
                         ?: throw BrowserFailure(BrowserError.UNSUPPORTED, "截图失败：未返回图像数据")
 
                     val resp = buildJsonObject {

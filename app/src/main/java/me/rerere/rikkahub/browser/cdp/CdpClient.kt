@@ -133,7 +133,7 @@ class CdpClient private constructor(
             return
         }
 
-        val id = obj["id"]?.jsonPrimitive?.let { it.toLong() }
+        val id = obj["id"]?.jsonPrimitive?.let { it.content.toLong() }
         if (id != null) {
             pending.remove(id)?.complete(obj)
         } else {
