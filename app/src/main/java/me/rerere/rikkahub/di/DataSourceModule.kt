@@ -193,9 +193,8 @@ val dataSourceModule = module {
     single {
         val ctx: android.content.Context = get()
         val settingsStore: SettingsStore = get()
-        val settings = runCatching { settingsStore.get() }.getOrNull()
-        val backend = settings?.huadengSettings?.workspaceBackend
-            ?: me.rerere.rikkahub.data.datastore.WorkspaceBackendType.PROOT.name
+        val settings = settingsStore.settingsFlow.value
+        val backend = settings.huadengSettings.workspaceBackend
         val shellRunner: me.rerere.workspace.WorkspaceShellRunner = if (
             backend == me.rerere.rikkahub.data.datastore.WorkspaceBackendType.TERMUX.name
         ) {

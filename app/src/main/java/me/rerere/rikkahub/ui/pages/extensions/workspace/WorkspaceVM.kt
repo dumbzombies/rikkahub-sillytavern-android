@@ -24,8 +24,7 @@ class WorkspaceVM(
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     val workspaceBackend = MutableStateFlow<WorkspaceBackendType>(
-        settingsStore.get().huadengSettings?.workspaceBackend?.let { WorkspaceBackendType.valueOf(it) }
-            ?: WorkspaceBackendType.PROOT
+        settingsStore.settingsFlow.value.huadengSettings.workspaceBackend.let { WorkspaceBackendType.valueOf(it) }
     ).asStateFlow()
 
     fun create(name: String) {

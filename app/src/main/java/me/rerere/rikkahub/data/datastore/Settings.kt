@@ -153,6 +153,7 @@ data class Settings(
     val sponsorAlertDismissedAt: Int = 0,
     val wechatBotSetting: WechatBotSetting = WechatBotSetting(),        // 微信 Bot（iLink 长轮询）
     val qqBotSetting: QqBotSetting = QqBotSetting(),                    // QQ Bot（开放平台 WebSocket）
+    val telegramBotSetting: TelegramBotSetting = TelegramBotSetting(),  // Telegram Bot（Bot API 长轮询）
     val proactiveMessageSetting: ProactiveMessageSetting = ProactiveMessageSetting(), // AI 主动发消息
     val securitySetting: SecuritySetting = SecuritySetting(),           // 安全设置（工具调用审批策略）
     val browserSettings: BrowserSettings = BrowserSettings(),           // AI 浏览器代理（可见的 WebView）

@@ -105,6 +105,7 @@ fun WorkspacePage(vm: WorkspaceVM = koinViewModel()) {
                         supportingContent = { Text(when (backend) {
                             WorkspaceBackendType.PROOT -> stringResource(R.string.workspace_backend_proot)
                             WorkspaceBackendType.TERMUX -> stringResource(R.string.workspace_backend_termux)
+                            else -> stringResource(R.string.workspace_backend_proot)
                         }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                         leadingContent = { CardGroupIcon(HugeIcons.Settings03) },
                         onClick = { showBackendDialog = true },
@@ -300,4 +301,48 @@ private fun WorkspaceItem(
             )
         }
     }
+}
+
+@Composable
+private fun EditWorkspaceDialog(
+    title: String,
+    initialName: String,
+    existingNames: Set<String>,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    var name by rememberSaveable(initialName) { mutableStateOf(initialName) }
+    val trimmedName = name.trim()
+    val isDuplicate = trimmedName.isNotEmpty() && trimmedName in existingNames
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.workspace_page_name)) },
+                singleLine = true,
+                isError = isDuplicate,
+                supportingText = if (isDuplicate) {
+                    { Text(stringResource(R.string.workspace_page_name_duplicate)) }
+                } else null,
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(trimmedName) },
+                enabled = name.isNotBlank() && !isDuplicate,
+            ) {
+                Text(stringResource(R.string.common_save))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.common_cancel))
+            }
+        },
+    )
 }

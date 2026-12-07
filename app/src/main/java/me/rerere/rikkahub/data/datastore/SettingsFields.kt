@@ -149,6 +149,7 @@ internal val SETTINGS_FIELDS: List<SettingsField<*, *>> = with(SettingsStore) {
         jsonSafe(HUADENG_SETTINGS, Settings::huadengSettings, { copy(huadengSettings = it) }, ::HuaDengSettings),
         jsonSafe(WECHAT_BOT_SETTING, Settings::wechatBotSetting, { copy(wechatBotSetting = it) }, ::WechatBotSetting),
         jsonSafe(QQ_BOT_SETTING, Settings::qqBotSetting, { copy(qqBotSetting = it) }, ::QqBotSetting),
+        jsonSafe(TELEGRAM_BOT_SETTING, Settings::telegramBotSetting, { copy(telegramBotSetting = it) }, ::TelegramBotSetting),
         jsonSafe(
             PROACTIVE_MESSAGE_SETTING, Settings::proactiveMessageSetting,
             { copy(proactiveMessageSetting = it) }, ::ProactiveMessageSetting,
