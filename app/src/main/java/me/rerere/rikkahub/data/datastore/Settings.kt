@@ -283,7 +283,7 @@ data class HuaDengSettings(
     // 所以这里只能放基础可序列化类型，不要引入自定义 serializer。
     val jevProvider: JevProvider = JevProvider.Default,
     val jevBaseUrl: String = "https://api.typesafe.ai",
-    val jevApiKey: *** = "",
+    val jevApiKey: String = "",
     // 判断模型：默认 jev-latest
     // 留空按默认处理；请求体里这个字段是必填，绝不能省。
     val jevModel: String = "jev-latest",
