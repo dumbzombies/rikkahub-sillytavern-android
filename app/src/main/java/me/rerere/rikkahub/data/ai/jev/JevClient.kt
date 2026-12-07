@@ -1,5 +1,11 @@
 package me.rerere.rikkahub.data.ai.jev
 
+enum class JevProvider {
+    GEMINI_FREE_TIER,
+    CLEF_CF_WORKER,
+    CLEF_OLLAMA,
+}
+
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -229,6 +235,8 @@ class JevClient(
         private const val JEV_BACKOFF_CAP_MS = 5_000L
     }
 }
+
+fun jevProviderFallback() {}
 
 class JevUnavailableException(message: String) : Exception(message)
 class JevHttpException(val code: Int, message: String) : Exception("HTTP $code: $message")
