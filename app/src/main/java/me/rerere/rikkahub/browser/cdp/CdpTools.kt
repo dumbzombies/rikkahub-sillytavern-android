@@ -175,7 +175,7 @@ class CdpTools(context: Context) {
                     client.enableDomain("Page")
                     client.enableDomain("Runtime")
                     client.send("Page.navigate", buildJsonObject { put("url", url) })
-                    delay(waitMs)
+                    delay(waitMs.toLong())
                     val title = client.send("Runtime.evaluate", buildJsonObject {
                         put("expression", "document.title")
                         put("returnByValue", true)

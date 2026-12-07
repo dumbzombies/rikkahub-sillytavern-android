@@ -1,6 +1,7 @@
 package me.rerere.rikkahub.ui.pages.setting
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ import me.rerere.rikkahub.R
 import me.rerere.rikkahub.data.ai.jev.resolveJevEndpoint
 import me.rerere.rikkahub.data.datastore.HuaDengSettings
 import me.rerere.rikkahub.data.datastore.JevProvider
+import me.rerere.rikkahub.data.datastore.stringRes
 import me.rerere.rikkahub.ui.components.nav.BackButton
 import me.rerere.rikkahub.ui.components.ui.CardGroup
 import me.rerere.ui.components.Switch
