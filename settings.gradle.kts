@@ -47,3 +47,4 @@ include(":oauth")
 
 include(":vscreen")
 include(":bots-telegram")
+include(":bots-discord")
