@@ -116,6 +116,13 @@ fun SettingHuaDengPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = { Icon(HugeIcons.ArrowRight01, null) },
                     )
                     item(
+                        onClick = { navController.navigate(Screen.SettingTelegramBot) },
+                        leadingContent = { CardGroupIcon(HugeIcons.Message01) },
+                        supportingContent = { Text(stringResource(R.string.setting_page_telegram_bot_desc)) },
+                        headlineContent = { Text(stringResource(R.string.setting_page_telegram_bot)) },
+                        trailingContent = { Icon(HugeIcons.ArrowRight01, null) },
+                    )
+                    item(
                         onClick = { navController.navigate(Screen.SettingPreRequestHook) },
                         leadingContent = { CardGroupIcon(HugeIcons.Brain) },
                         supportingContent = { Text(stringResource(R.string.setting_page_pre_request_hook_desc)) },

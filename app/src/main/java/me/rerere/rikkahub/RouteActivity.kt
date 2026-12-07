@@ -735,6 +735,10 @@ class RouteActivity : ComponentActivity() {
                                 SettingQqBotPage()
                             }
 
+                            entry<Screen.SettingTelegramBot> {
+                                SettingTelegramBotPage()
+                            }
+
                             entry<Screen.SettingProactiveMessage> {
                                 SettingProactiveMessagePage()
                             }
@@ -989,7 +993,7 @@ private fun Screen.isSettingScreen(): Boolean = when (this) {
     Screen.SettingFiles, Screen.SettingWeb, Screen.SettingTavern,
     Screen.SettingTavernRegex, Screen.SettingHuaDeng, Screen.SettingHuaDengCompat,
     Screen.SettingJev, Screen.SettingSecurity, Screen.SettingBrowser,
-    Screen.SettingWeixinBot, Screen.SettingQqBot, Screen.SettingProactiveMessage,
+    Screen.SettingWeixinBot, Screen.SettingQqBot, Screen.SettingTelegramBot, Screen.SettingProactiveMessage,
     Screen.SettingPreRequestHook,
     Screen.Persona, Screen.AuthorsNote, Screen.Extensions, Screen.QuickMessages,
     Screen.Prompts, Screen.Skills, Screen.Plugins, Screen.Workspaces,
@@ -1179,6 +1183,9 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object SettingQqBot : Screen
+
+    @Serializable
+    data object SettingTelegramBot : Screen
 
     @Serializable
     data object SettingProactiveMessage : Screen

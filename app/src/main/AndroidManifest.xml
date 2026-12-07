@@ -312,6 +312,16 @@
         android:value="qq bot websocket message polling" />
     </service>
 
+    <!-- Telegram Bot (Bot API long-polling): 收 Telegram 私聊消息, 转给当前助手处理, 回复发回 Telegram -->
+    <service
+      android:name=".service.TelegramBotService"
+      android:exported="false"
+      android:foregroundServiceType="specialUse">
+      <property
+        android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+        android:value="telegram bot long polling message polling" />
+    </service>
+
     <!-- AI 主动发消息已改为 WorkManager 直接执行（见 ProactiveMessageWorker），
          不再需要前台服务。原来的 ProactiveMessageTriggerService 走
          startForegroundService，在 targetSdk 31+ 的后台场景会抛

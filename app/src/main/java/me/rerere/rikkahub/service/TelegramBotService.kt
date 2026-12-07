@@ -115,7 +115,9 @@ class TelegramBotService : Service(), KoinComponent {
                     stopSelf()
                     return
                 }
-                val updates = client.getUpdates(setting2.botToken, offset)
+                val rawUpdates = client.getUpdates(setting2.botToken, offset)
+                val jsonArray = kotlinx.serialization.json.JsonArray(rawUpdates.map { it })
+                val updates = parseUpdates(jsonArray)
                 for (update in updates) {
                     if (!alive) break
                     offset = update.updateId + 1

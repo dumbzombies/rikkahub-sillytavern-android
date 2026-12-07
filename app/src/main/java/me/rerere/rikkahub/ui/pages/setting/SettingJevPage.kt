@@ -69,6 +69,7 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
     var apiKey by remember(huaDeng) { mutableStateOf(huaDeng.jevApiKey) }
     var model by remember(huaDeng) { mutableStateOf(huaDeng.jevModel) }
     var provider by remember(huaDeng) { mutableStateOf(huaDeng.jevProvider) }
+    var providerExpanded by remember { mutableStateOf(false) }
     LaunchedEffect(huaDeng) {
         baseUrl = huaDeng.jevBaseUrl
         apiKey = huaDeng.jevApiKey
@@ -191,6 +192,47 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
                     modifier = Modifier.padding(horizontal = 8.dp),
                 ) {
                     item(
+                        headlineContent = { Text(stringResource(R.string.setting_page_jev_provider)) },
+                        supportingContent = {
+                            Box {
+                                OutlinedTextField(
+                                    value = provider.name,
+                                    onValueChange = { },
+                                    readOnly = true,
+                                    singleLine = true,
+                                    shape = MaterialTheme.shapes.small,
+                                    colors = TextFieldDefaults.colors(
+                                        focusedIndicatorColor = Color.Transparent,
+                                        unfocusedIndicatorColor = Color.Transparent,
+                                    ),
+                                    trailingIcon = {
+                                        androidx.compose.material3.IconButton(onClick = { providerExpanded = true }) {
+                                            androidx.compose.material3.Icon(
+                                                painter = androidx.compose.ui.res.painterResource(android.R.drawable.arrow_down_float),
+                                                contentDescription = null,
+                                            )
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                                androidx.compose.material3.DropdownMenu(
+                                    expanded = providerExpanded,
+                                    onDismissRequest = { providerExpanded = false },
+                                ) {
+                                    JevProvider.values().forEach { p ->
+                                        androidx.compose.material3.DropdownMenuItem(
+                                            onClick = {
+                                                provider = p
+                                                providerExpanded = false
+                                            },
+                                            text = { Text(stringResource(p.stringRes())) },
+                                        )
+                                    }
+                                }
+                            }
+                        },
+                    )
+                    item(
                         headlineContent = { Text(stringResource(R.string.setting_page_jev_base_url)) },
                         supportingContent = {
                             Column {
@@ -207,7 +249,7 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
                                 OutlinedTextField(
                                     value = baseUrl,
                                     onValueChange = { baseUrl = it },
-                                    placeholder = { Text("$JEV_DEFAULT_BASE_URL/v1/systemone") },
+                                    placeholder = { Text(defaultBaseUrlForProvider(provider)) },
                                     singleLine = true,
                                     shape = MaterialTheme.shapes.small,
                                     colors = TextFieldDefaults.colors(
@@ -246,7 +288,7 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
                             OutlinedTextField(
                                 value = model,
                                 onValueChange = { model = it },
-                                placeholder = { Text(JEV_DEFAULT_MODEL) },
+                                placeholder = { Text(defaultModelForProvider(provider)) },
                                 singleLine = true,
                                 shape = MaterialTheme.shapes.small,
                                 colors = TextFieldDefaults.colors(
@@ -346,6 +388,20 @@ fun SettingJevPage(vm: SettingVM = koinViewModel()) {
 }
 
 private val JevWarningColor = Color(0xFFF0A020)
+
+private fun defaultBaseUrlForProvider(p: JevProvider): String = when (p) {
+    JevProvider.Default -> "https://api.typesafe.ai"
+    JevProvider.GoogleGeminiFree -> "https://generativelanguage.googleapis.com"
+    JevProvider.CloudflareWorkersAi -> ""
+    JevProvider.OllamaCloud -> ""
+}
+
+private fun defaultModelForProvider(p: JevProvider): String = when (p) {
+    JevProvider.Default -> "jev-latest"
+    JevProvider.GoogleGeminiFree -> "gemini-2.0-flash"
+    JevProvider.CloudflareWorkersAi -> "@cf/meta/llama-3.1-8b-instruct"
+    JevProvider.OllamaCloud -> "llama3.1"
+}
 
 private fun String.isValidHttpUrl(): Boolean =
     startsWith("http://") || startsWith("https://")

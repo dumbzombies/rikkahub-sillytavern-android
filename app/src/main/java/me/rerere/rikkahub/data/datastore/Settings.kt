@@ -9,6 +9,7 @@ import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.ui.ImageGenSize
 import me.rerere.asr.ASRProviderSetting
 import me.rerere.mediagen.provider.MediaGenerationProviderSetting
+import me.rerere.rikkahub.R
 import me.rerere.rikkahub.browser.BrowserSettings
 import me.rerere.rikkahub.data.ai.mcp.McpServerConfig
 import me.rerere.rikkahub.data.ai.prompts.DEFAULT_COMPRESS_PROMPT
@@ -280,8 +281,9 @@ data class HuaDengSettings(
     // 只做判断不生成文本的隐形决策层，永不进入用户可选模型列表
     // 注意：本类整体以 JSON 存在 DataStore
     // 所以这里只能放基础可序列化类型，不要引入自定义 serializer。
+    val jevProvider: JevProvider = JevProvider.Default,
     val jevBaseUrl: String = "https://api.typesafe.ai",
-    val jevApiKey: String = "",
+    val jevApiKey: *** = "",
     // 判断模型：默认 jev-latest
     // 留空按默认处理；请求体里这个字段是必填，绝不能省。
     val jevModel: String = "jev-latest",
@@ -565,4 +567,23 @@ enum class WorkspaceBackendType {
     PROOT,
     @SerialName("termux")
     TERMUX,
+}
+
+@Serializable
+enum class JevProvider {
+    @SerialName("default")
+    Default,
+    @SerialName("google-gemini-free")
+    GoogleGeminiFree,
+    @SerialName("cloudflare-workers-ai")
+    CloudflareWorkersAi,
+    @SerialName("ollama-cloud")
+    OllamaCloud,
+}
+
+fun JevProvider.stringRes(): Int = when (this) {
+    JevProvider.Default -> R.string.jev_provider_default
+    JevProvider.GoogleGeminiFree -> R.string.jev_provider_google_gemini_free
+    JevProvider.CloudflareWorkersAi -> R.string.jev_provider_cloudflare_workers_ai
+    JevProvider.OllamaCloud -> R.string.jev_provider_ollama_cloud
 }
